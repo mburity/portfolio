@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Matheus Burity’s portfolio as a map, project grid, or project list.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Matheus Burity | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="globe-land.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="project-covers.js" defer></script>
+  <script src="globe.js" defer></script>
+  <script src="portfolio-views.js" defer></script>
+  <script src="news-sheet.js" defer></script>
+</head>
+<body>
+  <div class="portfolio-frame" id="portfolio-frame">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="wordmark" href="#map">MATHEUS BURITY</a>
+        <nav aria-label="Main navigation">
+          <a id="home-link" href="#map" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a id="projects-link" href="#grid">Projects</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="view-switcher" id="view-switcher" role="group" aria-label="Portfolio view" hidden>
+        <a href="#map" aria-controls="portfolio-map" aria-current="true"><span class="view-icon view-icon-map" aria-hidden="true"></span>Map</a>
+        <a href="#grid" aria-controls="portfolio-grid"><span class="view-icon view-icon-grid" aria-hidden="true"></span>Grid</a>
+        <a href="#list" aria-controls="portfolio-list"><span class="view-icon view-icon-list" aria-hidden="true"></span>List</a>
+        <div class="showcase-filter" id="showcase-filter" hidden>
+          <label for="showcase-category">Category</label>
+          <select id="showcase-category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="viewer" id="portfolio-map" aria-labelledby="map-title">
+        <h1 class="visually-hidden" id="map-title">Matheus Burity’s project globe</h1>
+        <div class="map-view">
+          <div class="globe-stage" id="globe-stage" tabindex="0" aria-label="Project globe" aria-describedby="globe-help">
+            <canvas id="globe-canvas" aria-hidden="true"></canvas>
+            <div class="markers" id="markers"></div>
+          </div>
+
+          <section class="project-card" id="project-card" aria-labelledby="project-title" hidden>
+            <div class="card-cover" id="card-cover"></div>
+            <button class="close-card" id="close-card" type="button" aria-label="Close project details" hidden>×</button>
+            <div class="card-body">
+              <header class="card-header">
+                <p id="project-type"></p>
+                <h2 id="project-title"></h2>
+              </header>
+              <div class="card-details">
+                <p class="card-location" id="project-location"></p>
+                <p id="project-description"></p>
+              </div>
+              <footer class="card-footer" id="card-footer">
+                <div class="card-actions">
+                  <a class="project-link" id="project-link" href="#grid"></a>
+                  <a class="project-link card-source" id="project-card-source" hidden></a>
+                </div>
+                <span class="card-coordinates" id="project-coordinates"></span>
+              </footer>
+            </div>
+          </section>
+        </div>
+
+        <aside class="category-panel" id="category-panel" aria-labelledby="category-title" hidden>
+          <h2 id="category-title">Project Category</h2>
+          <div class="category-list" id="category-list" role="group" aria-labelledby="category-title"></div>
+          <div class="category-list marker-filters" id="marker-filters" role="group" aria-label="Marker type"></div>
+          <p class="visually-hidden" id="category-status" role="status"></p>
+        </aside>
+
+        <p id="globe-help" class="visually-hidden">Move the mouse or drag to rotate the globe. Scroll or pinch to zoom. You can also use the arrow keys to rotate, plus or minus to zoom, and Home to reset the view. Activate a marker to center it and pin its details. Activate a numbered marker to zoom in and reveal nearby locations. Locations still overlapping at full zoom spread apart so you can select each one.</p>
+        <noscript><p class="script-notice">Enable JavaScript to explore the project globe.</p></noscript>
+      </section>
+
+      <section class="project-showcase" id="portfolio-grid" aria-labelledby="grid-title" hidden>
+        <h1 class="visually-hidden" id="grid-title">Projects in grid view</h1>
+        <div class="project-gallery" id="project-gallery"></div>
+        <p class="showcase-empty" role="status" hidden>No projects in this category yet.</p>
+      </section>
+
+      <section class="project-showcase" id="portfolio-list" aria-labelledby="list-title" hidden>
+        <h1 class="visually-hidden" id="list-title">Projects in list view</h1>
+        <div class="project-table-wrapper" role="region" aria-label="Project list" tabindex="0">
+          <table class="project-index" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">Project</th><th scope="col">Category</th><th scope="col">Type</th><th scope="col">Location</th><th scope="col">Coordinates</th></tr></thead>
+            <tbody id="project-index-body" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <p class="showcase-empty" role="status" hidden>No projects in this category yet.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="project-hover-preview" id="project-hover-preview" aria-hidden="true" hidden></div>
+  <section class="project-detail-panel" id="project-detail-panel" aria-labelledby="project-detail-title" hidden>
+    <div class="project-detail-bar">
+      <button class="project-detail-close" type="button">Close project <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="project-detail-content">
+      <h2 id="project-detail-title" tabindex="-1"></h2>
+      <div class="project-detail-summary">
+        <dl id="project-detail-metadata"></dl>
+        <div class="project-detail-copy">
+          <div id="project-detail-description"></div>
+          <a class="project-source" id="project-detail-source" hidden><span id="project-detail-source-label">View on Behance</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="project-detail-gallery" id="project-detail-gallery" role="group" aria-label="Project images"></div>
+      <p class="project-image-credit" id="project-detail-image-credit" hidden></p>
+      <button class="project-detail-close project-detail-end" type="button">Close project <span aria-hidden="true">×</span></button>
+    </div>
+  </section>
+  <dialog class="project-image-viewer" id="project-image-viewer" aria-label="Project gallery viewer">
+    <form class="project-image-toolbar" method="dialog">
+      <span id="project-image-position" role="status"></span>
+      <button type="submit" aria-label="Close image viewer" autofocus>×</button>
+    </form>
+    <button class="project-image-arrow" type="button" data-image-step="-1" aria-label="Previous image"><span aria-hidden="true">‹</span></button>
+    <div class="project-image-frame" id="project-image-frame"></div>
+    <button class="project-image-arrow" type="button" data-image-step="1" aria-label="Next image"><span aria-hidden="true">›</span></button>
+  </dialog>
+
+  <div class="news-scroll-track" id="news-scroll-track" aria-hidden="true" hidden></div>
+  <aside class="news-sheet" id="news-sheet" aria-label="News" hidden>
+    <div class="news-tab-row">
+      <button class="news-tab" id="news-tab" type="button" aria-expanded="false" aria-controls="news-panel">
+        News
+      </button>
+    </div>
+    <section class="news-panel" id="news-panel" aria-label="News updates" aria-hidden="true">
+      <article class="news-story" inert>
+        <img class="news-image" src="assets/nyc-infrastructure-trek.jpg" alt="Group photo of participants on the NYC Infrastructure and Housing Trek" width="800" height="600" loading="lazy">
+        <div class="news-story-copy">
+          <time datetime="2026-11">November 2026</time>
+          <h2>NYC Infrastructure &amp; Housing Trek</h2>
+          <p>On the first day of the NYC Infrastructure &amp; Housing Trek, we met with financing and investment teams to discuss how they evaluate infrastructure and urban development projects. The conversations gave me a closer look at how long-term investment decisions shape what gets built.</p>
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7528950023628210177/">Read the LinkedIn post <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="news-story" inert>
+        <img class="news-image" src="assets/allston-studio.jpg" alt="Matheus Burity and Amy X. Chen presenting a map of Allston’s energy demand in Piper Auditorium" width="800" height="600" loading="lazy">
+        <div class="news-story-copy">
+          <time datetime="2026-11">November 2026</time>
+          <h2>Planning Allston’s Energy Future</h2>
+          <p>Amy X. Chen and I presented our urban planning studio work at Harvard GSD’s Piper Auditorium. We mapped energy demand in Allston and looked at how new labs and data-intensive buildings could affect the local grid, including where microgrids and solar power might help.</p>
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7526389645761384448/">Read the LinkedIn post <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="news-story" inert>
+        <img class="news-image" src="assets/harvard-announcement.jpg" alt="Harvard University Graduate School of Design wordmark from the announcement" width="800" height="357" loading="lazy">
+        <div class="news-story-copy">
+          <time datetime="2026-09">September 2026</time>
+          <h2>Starting at Harvard GSD</h2>
+          <p>This fall I began the Master in Urban Planning at Harvard Graduate School of Design. I’m exploring how spatial analysis and infrastructure investment can support cities as they adapt to climate change.</p>
+          <a href="https://www.linkedin.com/posts/matheus-burity-4541b5105_i-am-incredibly-excited-to-share-that-this-activity-7470628193071226880-Pn1T">Read the announcement <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+  </aside>
+</body>
+</html>
