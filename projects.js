@@ -118,7 +118,7 @@ const portfolioProjects = [
     year: '2026',
     team: 'Catherine Cai, Kexu Su, Matheus Burity, and Wandile Mthyane',
     description: 'A development proposal to convert a 1902 brick-and-timber loft building in downtown Cleveland into 47 homes over ground-floor retail. The plan keeps the historic structure and adds side windows to bring daylight into every home.',
-    detail: 'The financial model pairs a low acquisition price with federal and Ohio historic tax credits, 12 income-restricted homes, and a ten-year stabilized hold. Interior views are AI-assisted concept renderings.',
+    detail: 'The financial model pairs a low acquisition price with federal and Ohio historic tax credits, 12 income-restricted homes, and a ten-year stabilized hold.',
     latitude: 41.50641,
     longitude: -81.68133,
   }, localGallery('superior-lofts', [
