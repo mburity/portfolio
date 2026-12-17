@@ -40,7 +40,7 @@ function withGallery(project, gallery) {
 }
 
 const portfolioProjects = [
-  withGallery({
+  {
     title: 'Dynamics of Extraction in the Amazon Rainforest',
     slug: 'dynamics-of-extraction',
     location: 'Igarapé Lourdes Indigenous Territory, Rondônia, Brazil',
@@ -50,10 +50,14 @@ const portfolioProjects = [
     detail: 'The project uses maps at the scales of the Amazon basin and the Indigenous territory to trace how local land-use changes connect to larger networks of transport and resource extraction.',
     latitude: -10.48,
     longitude: -61.64,
+    image: 'assets/amazon-extraction.webp',
+    imageAlt: 'Map of extraction, deforestation, and infrastructure across the Brazilian Amazon',
     sourceUrl: 'https://www.behance.net/gallery/246668829/Dynamics-of-Extraction-in-the-Amazon-Rainforest',
-  }, localGallery('dynamics-of-extraction', [
-    ['amazon-extraction-map', 1800, 1273, 'Map of extraction, deforestation, and infrastructure across the Brazilian Amazon'],
-  ])),
+    gallery: [
+      { src: 'assets/project-galleries/amazon-1.webp', width: 1400, height: 990, alt: 'Regional map of extraction and deforestation in the Amazon, with an inset of the Igarapé Lourdes Indigenous Territory' },
+      { src: 'assets/project-galleries/amazon-2.webp', width: 1400, height: 990, alt: 'Visual assemblage of archival and contemporary photographs of the Amazon' },
+    ],
+  },
   withGallery({
     title: 'Marriott Executive Apartments',
     location: 'Bangkok, Thailand',
