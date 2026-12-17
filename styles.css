@@ -141,6 +141,7 @@ nav a[aria-current='page']::after { position: absolute; right: 0; bottom: 0; lef
 .project-open { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font-weight: 700; font-variation-settings: var(--bold-grade); text-align: start; }
 .project-tile:hover .project-open, .project-index tr:hover .project-open, .project-open:is(:focus-visible, [aria-expanded='true']) { text-decoration: underline; text-underline-offset: 0.17em; }
 .project-source { display: inline-block; margin-top: 0.5rem; font-size: 0.82rem; font-weight: 550; text-underline-offset: 0.2em; }
+.project-copy-link { display: block; margin-top: 0.5rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .project-tile .project-open { margin-top: 0.9rem; font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -0.025em; }
 .project-table-wrapper { overflow-x: auto; }
 .project-index { width: 100%; min-width: 630px; border-collapse: collapse; border-top: 1px solid var(--line); text-align: left; }

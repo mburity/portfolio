@@ -7,6 +7,11 @@ const portfolioCategories = [
   'Digital Tools',
 ];
 
+// Short name used in links to a project, e.g. index.html#project/the-green-link
+function projectSlug(project) {
+  return project.slug || project.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function projectCategories(project) {
   return [project.type, ...(project.additionalCategories || [])];
 }
@@ -37,6 +42,7 @@ function withGallery(project, gallery) {
 const portfolioProjects = [
   withGallery({
     title: 'Dynamics of Extraction in the Amazon Rainforest',
+    slug: 'dynamics-of-extraction',
     location: 'Igarapé Lourdes Indigenous Territory, Rondônia, Brazil',
     type: 'Urban Analytics',
     kind: 'research',
@@ -162,6 +168,7 @@ const portfolioProjects = [
   ])),
   withGallery({
     title: 'Local Strengths: Mapping for Recognition and Action',
+    slug: 'local-strengths',
     location: 'Vila Parque da Cidade, Rio de Janeiro, Brazil',
     type: 'Urban Development',
     additionalCategories: ['Urban Analytics'],
@@ -207,6 +214,7 @@ const portfolioProjects = [
   ])),
   withGallery({
     title: 'Solar Subsidy Efficiency: Oregon vs. California',
+    slug: 'solar-subsidy',
     location: 'Oregon and California, USA',
     type: 'Economics & Policy',
     kind: 'research',
@@ -246,6 +254,7 @@ const portfolioProjects = [
   ])),
   withGallery({
     title: 'Architecture Is Free Foundation',
+    slug: 'architecture-is-free',
     location: 'Global network based in Hartford, Connecticut, USA',
     type: 'Architecture',
     kind: 'academic',

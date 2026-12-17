@@ -31,6 +31,8 @@
   ]));
   const projects = portfolioProjects.filter(project => !project.education && !project.mapOnly);
   const projectForItem = new WeakMap();
+  const gridButtons = new Map();
+  const copyLink = document.getElementById('project-copy-link');
   let activeView = 'map';
   let projectsView = 'grid';
   let previewProject;
@@ -100,6 +102,7 @@
     const trigger = detailTrigger;
     detailTrigger = undefined;
     trigger.setAttribute('aria-expanded', 'false');
+    if (window.location.hash.startsWith('#project/')) history.replaceState(null, '', `#${activeView}`);
     detailPanel.hidden = true;
     hoverPreview.after(detailPanel);
     detailRow.remove();
@@ -175,7 +178,7 @@
     return thumbnail;
   }
 
-  function openProject(project, trigger) {
+  function openProject(project, trigger, fromLink = false) {
     hidePreview();
     if (trigger === detailTrigger) {
       closeProject(true);
@@ -220,7 +223,10 @@
     placeProjectDetail();
     detailPanel.hidden = false;
     detailGallery.scrollLeft = 0;
-    detailTitle.focus({ preventScroll: true });
+    history.replaceState(null, '', `#project/${projectSlug(project)}`);
+    copyLink.textContent = 'Copy link to this project';
+    // Opened from a shared link: move focus without drawing the keyboard outline.
+    detailTitle.focus({ preventScroll: true, focusVisible: !fromLink });
     detailPanel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 
@@ -238,7 +244,9 @@
         item.textContent = label;
         caption.append(item);
       }
-      tile.append(projectCover(project), projectButton(project, tile), caption);
+      const button = projectButton(project, tile);
+      gridButtons.set(projectSlug(project), { project, button });
+      tile.append(projectCover(project), button, caption);
       gallery.append(tile);
     }
   }
@@ -325,6 +333,15 @@
   function syncView() {
     const hash = window.location.hash.slice(1);
     if (hash === 'main') return;
+    if (hash.startsWith('project/')) {
+      showView('grid');
+      const match = gridButtons.get(hash.slice('project/'.length));
+      if (!match) { closeProject(); history.replaceState(null, '', '#grid'); return; }
+      if (category.value) { category.value = ''; applyCategory(); }
+      if (detailTrigger !== match.button) requestAnimationFrame(() => openProject(match.project, match.button, true));
+      return;
+    }
+    closeProject();
     showView(views.has(hash) ? hash : 'map');
   }
 
@@ -358,6 +375,14 @@
   category.addEventListener('change', () => {
     closeProject();
     applyCategory();
+  });
+  copyLink.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyLink.textContent = 'Link copied';
+    } catch (error) {
+      copyLink.textContent = window.location.href;
+    }
   });
   window.addEventListener('hashchange', syncView);
   syncView();

@@ -198,7 +198,7 @@
     coordinates.textContent = coordinates.hidden ? '' : `${formatCoordinate(project.latitude, 'N', 'S')} / ${formatCoordinate(project.longitude, 'E', 'W')}`;
     const isEducation = project.education;
     projectLink.hidden = Boolean(project.mapOnly);
-    projectLink.href = isEducation ? 'about.html' : '#grid';
+    projectLink.href = isEducation ? 'about.html' : `#project/${projectSlug(project)}`;
     projectLink.textContent = isEducation ? 'Go to About' : 'Go to Projects';
     cardSource.hidden = !project.sourceUrl;
     if (project.sourceUrl) {
