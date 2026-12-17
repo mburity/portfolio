@@ -376,12 +376,19 @@
     closeProject();
     applyCategory();
   });
+  // The clean address of the open project, e.g. .../projects/the-green-link/
+  function shareLink() {
+    const hash = window.location.hash.slice(1);
+    if (!hash.startsWith('project/')) return window.location.href;
+    return new URL(`projects/${hash.slice('project/'.length)}/`, window.location.href).href;
+  }
+
   copyLink.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareLink());
       copyLink.textContent = 'Link copied';
     } catch (error) {
-      copyLink.textContent = window.location.href;
+      copyLink.textContent = shareLink();
     }
   });
   window.addEventListener('hashchange', syncView);
