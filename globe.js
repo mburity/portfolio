@@ -101,13 +101,15 @@
     return symbol;
   }
 
-  const markers = portfolioProjects.filter(project =>
+  const markers = portfolioProjects.flatMap(project =>
+    project.places ? project.places.map(place => ({ ...project, ...place })) : [project]
+  ).filter(project =>
     Number.isFinite(project.latitude) && Number.isFinite(project.longitude)
   ).map((project, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'marker';
-    button.setAttribute('aria-label', project.title);
+    button.setAttribute('aria-label', project.places ? `${project.title}, ${project.location}` : project.title);
     button.setAttribute('aria-controls', card.id);
     button.setAttribute('aria-pressed', 'false');
     button.hidden = true;

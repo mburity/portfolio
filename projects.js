@@ -21,7 +21,62 @@ function pdfPortfolioProject(project, folder, artwork) {
   return { ...project, image: gallery[0].src, imageAlt: gallery[0].alt, gallery };
 }
 
+function localGallery(folder, artwork) {
+  return artwork.map(([name, width, height, alt]) => ({
+    src: `assets/portfolio/${folder}/${name}.jpg`,
+    width,
+    height,
+    alt,
+  }));
+}
+
+function withGallery(project, gallery) {
+  return { ...project, image: gallery[0].src, imageAlt: gallery[0].alt, gallery };
+}
+
 const portfolioProjects = [
+  withGallery({
+    title: 'Superior Lofts',
+    location: '1729 Superior Avenue, Cleveland, Ohio 44114, USA',
+    type: 'Real Estate',
+    kind: 'academic',
+    year: '2026',
+    team: 'Catherine Cai, Kexu Su, Matheus Burity, and Wandile Mthyane',
+    description: 'A development proposal to convert a 1902 brick-and-timber loft building in downtown Cleveland into 47 homes over ground-floor retail. The plan keeps the historic structure and adds side windows to bring daylight into every home.',
+    detail: 'The financial model pairs a low acquisition price with federal and Ohio historic tax credits, 12 income-restricted homes, and a ten-year stabilized hold. Interior views are AI-assisted concept renderings.',
+    latitude: 41.50641,
+    longitude: -81.68133,
+  }, localGallery('superior-lofts', [
+    ['superior-facade', 1800, 1200, 'Brick façade of 1729 Superior Avenue, with the Superior Lofts awning over the entrance'],
+    ['corner-view', 1000, 773, 'The building seen from the corner of Superior Avenue and East 18th Street'],
+    ['existing-interior', 1800, 1350, 'Existing upper floor with exposed brick walls, timber columns, and large windows'],
+    ['west-axonometric', 1732, 980, 'Axonometric view from the west with the proposed new windows highlighted in amber'],
+    ['studio-concept', 838, 682, 'AI-assisted concept rendering of a studio with exposed brick and timber beams'],
+    ['two-bedroom-concept', 838, 682, 'AI-assisted concept rendering of a two-bedroom living area'],
+    ['typical-upper-floor-plan', 1598, 2411, 'Typical upper-floor plan with studios and corner two-bedroom homes'],
+    ['ground-floor-plan', 1598, 2411, 'Ground-floor plan with two retail spaces, a residential lobby, and services'],
+    ['investment-snapshot', 1800, 1200, 'Investment snapshot with projected returns, development cost, unit mix, and rents'],
+  ])),
+  withGallery({
+    title: 'Solar Subsidy Efficiency: Oregon vs. California',
+    location: 'Oregon and California, USA',
+    type: 'Economics & Policy',
+    kind: 'research',
+    year: '2026',
+    description: 'A comparison of two solar subsidies: Oregon’s Solar + Storage Rebate Program and California’s Multifamily Affordable Solar Housing (MASH) program. Oregon buys about seven times more solar capacity per public dollar, but mostly because it pays a smaller share of each system.',
+    detail: 'Counting only the solar each subsidy is estimated to have caused, the two cost about the same: $243 per additional megawatt-hour in Oregon and $269 under MASH. The study recommends fitting subsidies to their target groups, paying for measured output, and reserving funds for renters and rural areas.',
+    // One project with a globe marker in each state.
+    places: [
+      { location: 'Oregon, USA', latitude: 43.8, longitude: -120.55 },
+      { location: 'California, USA', latitude: 36.78, longitude: -119.42 },
+    ],
+    showCoordinates: false,
+  }, localGallery('solar-subsidy', [
+    ['key-findings', 1800, 1200, 'Key findings comparing Oregon’s solar rebate with California’s MASH program'],
+    ['watts-per-dollar', 1800, 1200, 'Bar chart of solar capacity per incentive dollar: Oregon 3.33 watts, MASH 0.48 watts'],
+    ['cost-per-added-mwh', 1800, 1200, 'Bar chart of public dollars per additional megawatt-hour of solar, by program and income group'],
+    ['policy-lessons', 1800, 1200, 'Three lessons for designing a better solar subsidy'],
+  ])),
   {
     title: 'Local Strengths: Mapping for Recognition and Action',
     location: 'Vila Parque da Cidade, Rio de Janeiro, Brazil',
@@ -72,27 +127,6 @@ const portfolioProjects = [
     ],
   },
   pdfPortfolioProject({
-    title: 'Catacumba Municipal Park Revitalization',
-    location: 'Lagoa, Rio de Janeiro, Brazil',
-    type: 'Urban Development',
-    additionalCategories: ['Architecture'],
-    kind: 'professional',
-    year: '2025',
-    team: 'Political Ecology of Space (POLES)',
-    description: 'A masterplan to reconnect Catacumba Municipal Park with its neighborhood and the Rodrigo de Freitas Lagoon. A porous frontage, planted pedestrian bridge, and multimodal plaza make the park easier to reach.',
-    detail: 'The design organizes education, leisure, and sport around the existing topography. The bridge also provides habitat for wildlife moving between the Atlantic Forest and the lagoon.',
-    latitude: -22.97252,
-    longitude: -43.20261,
-  }, 'catacumba-park', [
-    ['green-bridge-perspective', 1800, 1273, 'Perspective of the planted pedestrian bridge and park entrance'],
-    ['park-overview', 1800, 1294, 'Aerial drawing of the park, surrounding streets, and lagoon edge'],
-    ['lagoon-masterplan', 1801, 1239, 'Existing and proposed park layouts with circulation and landscape diagrams'],
-    ['park-sections', 1801, 1024, 'Sections and landscape studies for the park entrance'],
-    ['green-bridge-plan', 1800, 1081, 'Illustrated plan of the green bridge and its connections across the road'],
-    ['access-plaza', 1800, 1273, 'Access plaza and pedestrian bridge strategy with transit and walking connections'],
-    ['park-walkways', 1800, 1273, 'Two perspectives showing planted paths, seating, and views toward the lagoon'],
-  ]),
-  pdfPortfolioProject({
     title: 'Territorial Devices',
     location: 'Igarapé Lourdes Indigenous Territory, Rondônia, Brazil',
     type: 'Architecture',
@@ -108,12 +142,11 @@ const portfolioProjects = [
     ['amazon-timeline', 1801, 1123, 'Illustrated timeline of infrastructure, extraction, and policy in the Amazon'],
     ['timber-module-system', 1800, 1258, 'Territorial strategy and exploded axonometric drawings of modular timber components'],
   ]),
-  pdfPortfolioProject({
+  withGallery({
     title: 'Architecture Is Free Foundation',
     location: 'Global network based in Hartford, Connecticut, USA',
-    type: 'Academic',
+    type: 'Architecture',
     kind: 'academic',
-    education: true,
     year: '2021–ongoing',
     description: 'A nonprofit network that expands access to architectural education through free learning materials, mentoring, and academic support.',
     detail: 'Architects, educators, and students share knowledge outside the traditional classroom to reduce financial, social, and geographic barriers to architectural education.',
@@ -122,9 +155,15 @@ const portfolioProjects = [
     sourceUrl: 'https://www.architectureisfree.org/',
     sourceLabel: 'Visit the foundation website',
     imageCredit: 'Architecture Is Free Foundation',
-  }, 'architecture-is-free', [
-    ['foundation-programs', 1801, 1345, 'Collage of Architecture Is Free Foundation workshops, talks, and community programs'],
-  ]),
+  }, localGallery('architecture-is-free', [
+    ['foundation-promo', 1200, 1200, 'Architecture Is Free Foundation logo surrounded by portraits of its instructors'],
+    ['instructor-profile', 1080, 1080, 'Instructor profile card for Matheus Burity at the Architecture Is Free Foundation'],
+    ['brazil-faculty-presentation', 750, 750, 'Poster for the Brazil faculty presentation, 27 September 2021'],
+    ['research-presentation', 750, 750, 'Poster for the Territorial Facilities research presentation, with a map of the Amazon'],
+    ['faculty-meeting', 1402, 786, 'Online meeting of Architecture Is Free Foundation faculty members'],
+    ['archinect-article', 750, 750, 'Archinect News article about the Architecture Is Free advocacy group'],
+    ['weitzman-news', 750, 759, 'Weitzman News article on mobilizing architects and institutions around inclusion in design'],
+  ])),
   pdfPortfolioProject({
     title: 'Regenerative Learning Center',
     location: 'Jardim Gramacho, Duque de Caxias, Brazil',
@@ -239,14 +278,6 @@ const portfolioProjects = [
     showCoordinates: false,
     mapOnly: true,
   },
-  // Replace these placeholders and their coordinates as more projects are added.
-  { title: 'Project 1', location: 'Placeholder location', type: 'Urban Analytics', kind: 'research', description: 'Placeholder project description.', latitude: 40.71, longitude: -74.01 },
-  { title: 'Project 2', location: 'Placeholder location', type: 'Urban Development', kind: 'professional', description: 'Placeholder project description.', latitude: -23.55, longitude: -46.63 },
-  { title: 'Project 3', location: 'Placeholder location', type: 'Real Estate', kind: 'professional', description: 'Placeholder project description.', latitude: 51.51, longitude: -0.13 },
-  { title: 'Project 4', location: 'Placeholder location', type: 'Architecture', kind: 'competition', description: 'Placeholder project description.', latitude: 6.52, longitude: 3.38 },
-  { title: 'Project 5', location: 'Placeholder location', type: 'Economics & Policy', kind: 'research', description: 'Placeholder project description.', latitude: 25.2, longitude: 55.27 },
-  { title: 'Project 6', location: 'Placeholder location', type: 'Urban Analytics', kind: 'research', description: 'Placeholder project description.', latitude: 38.9072, longitude: -77.0369 },
-  { title: 'Project 7', location: 'Placeholder location', type: 'Urban Development', kind: 'competition', description: 'Placeholder project description.', latitude: -33.87, longitude: 151.21 },
   {
     title: 'Harvard Master in Urban Planning',
     location: 'Cambridge, MA, US',
