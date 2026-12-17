@@ -83,6 +83,7 @@ const portfolioProjects = [
     title: 'The Green Link',
     location: 'Allston, Boston, Massachusetts',
     type: 'Digital Tools',
+    additionalCategories: ['Urban Analytics'],
     kind: 'academic',
     description: 'An interactive map for exploring where new trees could fit in Allston. Adjust planting on public, Harvard-owned, and private land to compare estimated tree counts, costs, and carbon capture.',
     detail: 'Draw possible green connections on the map, view planting scenarios in 3D, and explore the species and habitat relationships through the Eco Chain.',
