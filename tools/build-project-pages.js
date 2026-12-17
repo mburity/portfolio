@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const SITE = 'https://mburity.github.io/portfolio';
+const SITE = 'https://matheusburity.com';
 const root = path.join(__dirname, '..');
 const context = {};
 vm.createContext(context);
