@@ -249,7 +249,7 @@ const portfolioProjects = [
     ],
   },
   {
-    title: 'Parcous Français',
+    title: 'Parcours Français',
     location: 'Online',
     latitude: 48.8566,
     longitude: 2.3522,
@@ -259,12 +259,12 @@ const portfolioProjects = [
     description: 'A French-learning app organized around an A1–C1 curriculum. Lessons combine audio examples and guided exercises with homework and progress tracking.',
     detail: 'Practice includes spaced-repetition flashcards, thematic vocabulary, dictation, writing prompts, pronunciation exercises, and a conjugation trainer.',
     image: 'assets/digital-tools/parcours-french.jpg',
-    imageAlt: 'Parcous Français course view with lessons organized by language level',
+    imageAlt: 'Parcours Français course view with lessons organized by language level',
     sourceUrl: 'https://github.com/mburity/FRENCH',
     sourceLabel: 'View on GitHub',
     gallery: [
-      { src: 'assets/digital-tools/parcours-french.jpg', width: 1400, height: 875, alt: 'Parcous Français course view with lessons organized by language level' },
-      { src: 'assets/digital-tools/parcours-vocabulary.jpg', width: 1400, height: 875, alt: 'Parcous Français vocabulary topics and practice activities' },
+      { src: 'assets/digital-tools/parcours-french.jpg', width: 1400, height: 875, alt: 'Parcours Français course view with lessons organized by language level' },
+      { src: 'assets/digital-tools/parcours-vocabulary.jpg', width: 1400, height: 875, alt: 'Parcours Français vocabulary topics and practice activities' },
     ],
   },
   {
