@@ -212,6 +212,7 @@ const portfolioProjects = [
     ['dining-area', 1800, 1528, 'Children eating in the open dining area'],
     ['classroom', 1800, 1528, 'Classroom with a teacher and young children'],
     ['floor-plan', 1273, 1800, 'Circular floor plan of the nursery'],
+    ['long-section', 1800, 1273, 'Long section through the nursery and its sloping roof'],
     ['exploded-axonometric', 1273, 1800, 'Exploded axonometric of the roof, structure, and walls'],
     ['design-diagrams', 1800, 1800, 'Diagrams showing how the circular form was developed'],
     ['roof-section', 1273, 1800, 'Section detail of the roof and wall'],
@@ -252,7 +253,6 @@ const portfolioProjects = [
   }, localGallery('territorial-devices', [
     ['territorial-implementation', 1800, 1441, 'Site model showing small structures distributed across the forest landscape'],
     ['dormitory-section', 1800, 882, 'Section through a proposed lightweight building in the Igarapé Lourdes territory'],
-    ['timber-building-section', 1800, 1273, 'Long section through a timber building'],
     ['timber-modules', 1800, 1525, 'Prefabricated timber modules and their components'],
     ['territorial-strategy', 1776, 1800, 'Diagram of the territorial strategy'],
     ['community-building', 1800, 1050, 'Axonometric of a timber community building'],
