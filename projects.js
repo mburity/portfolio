@@ -90,7 +90,9 @@ const portfolioProjects = [
     ['unit-4br-upper', 1800, 1350, 'Upper-level plan of the four-bedroom unit'],
   ])),
   {
-    title: 'The Green Link',
+    title: 'The Green Network',
+    // Keep this link name: matheusburity.com/projects/the-green-link/ was already shared.
+    slug: 'the-green-link',
     location: 'Allston, Boston, Massachusetts',
     type: 'Digital Tools',
     additionalCategories: ['Urban Analytics'],
@@ -100,11 +102,11 @@ const portfolioProjects = [
     latitude: 42.36,
     longitude: -71.13,
     image: 'assets/digital-tools/allston-arborism.jpg',
-    imageAlt: 'The Green Link map with tree planting sliders and scenario estimates',
+    imageAlt: 'The Green Network map with tree planting sliders and scenario estimates',
     sourceUrl: 'https://mburity.github.io/allston-arborism/',
     sourceLabel: 'Open the visualization',
     gallery: [
-      { src: 'assets/digital-tools/allston-arborism.jpg', width: 1400, height: 875, alt: 'The Green Link map with tree planting sliders and scenario estimates' },
+      { src: 'assets/digital-tools/allston-arborism.jpg', width: 1400, height: 875, alt: 'The Green Network map with tree planting sliders and scenario estimates' },
       { src: 'assets/digital-tools/green-link-connections.jpg', width: 1400, height: 875, alt: 'The Green Network corridors drawn as connections, with every land owner planting 100% of the available land' },
       { src: 'assets/digital-tools/green-link-eco-plant.jpg', width: 1400, height: 875, alt: 'Eco Chain with black cherry selected, linked to the birds, insects, and mammals that feed on it' },
       { src: 'assets/digital-tools/green-link-eco-bird.jpg', width: 1400, height: 875, alt: 'Eco Chain with the cedar waxwing selected, linked to the plants and insects it eats' },
@@ -275,7 +277,6 @@ const portfolioProjects = [
     ['instructor-profile', 1080, 1080, 'Instructor profile card for Matheus Burity at the Architecture Is Free Foundation'],
     ['brazil-faculty-presentation', 750, 750, 'Poster for the Brazil faculty presentation, 27 September 2021'],
     ['research-presentation', 750, 750, 'Poster for the Territorial Facilities research presentation, with a map of the Amazon'],
-    ['faculty-meeting', 1402, 786, 'Online meeting of Architecture Is Free Foundation faculty members'],
     ['archinect-article', 750, 750, 'Archinect News article about the Architecture Is Free advocacy group'],
     ['weitzman-news', 750, 759, 'Weitzman News article on mobilizing architects and institutions around inclusion in design'],
   ])),
