@@ -104,7 +104,7 @@ const portfolioProjects = [
     image: 'assets/digital-tools/allston-arborism.jpg',
     imageAlt: 'The Green Network map with tree planting sliders and scenario estimates',
     sourceUrl: 'https://mburity.github.io/allston-arborism/',
-    sourceLabel: 'Open the visualization',
+    sourceLabel: 'Open tool',
     gallery: [
       { src: 'assets/digital-tools/allston-arborism.jpg', width: 1400, height: 875, alt: 'The Green Network map with tree planting sliders and scenario estimates' },
       { src: 'assets/digital-tools/green-link-connections.jpg', width: 1400, height: 875, alt: 'The Green Network corridors drawn as connections, with every land owner planting 100% of the available land' },
@@ -292,8 +292,8 @@ const portfolioProjects = [
     detail: 'Practice includes spaced-repetition flashcards, thematic vocabulary, dictation, writing prompts, pronunciation exercises, and a conjugation trainer.',
     image: 'assets/digital-tools/parcours-french.jpg',
     imageAlt: 'Parcours français course view with lessons organized by language level',
-    sourceUrl: 'https://github.com/mburity/FRENCH',
-    sourceLabel: 'View on GitHub',
+    sourceUrl: 'https://mburity.github.io/FRENCH/',
+    sourceLabel: 'Open tool',
     gallery: [
       { src: 'assets/digital-tools/parcours-french.jpg', width: 1400, height: 875, alt: 'Parcours français course view with lessons organized by language level' },
       { src: 'assets/digital-tools/parcours-vocabulary.jpg', width: 1400, height: 875, alt: 'Parcours français vocabulary topics and practice activities' },
