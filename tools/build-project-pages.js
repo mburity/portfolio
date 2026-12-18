@@ -1,7 +1,7 @@
 // Builds one small page per project at projects/<slug>/index.html.
 // Each page opens the project on the main site and gives link previews
 // (WhatsApp, LinkedIn, email) the project's title, description and image.
-// Run after changing projects.js:  node tools/build-project-pages.js
+// Run before every publish:  node tools/build-project-pages.js
 // If the site moves to its own domain, change SITE below and run it again.
 const fs = require('fs');
 const path = require('path');
@@ -64,3 +64,19 @@ fs.writeFileSync(path.join(outDir, 'index.html'), `<!doctype html>
 </body>
 </html>
 `);
+
+// Add a version to each script and style link (styles.css?v=1a2b3c4d), taken from the
+// file's contents. When a file changes, its version changes, so browsers load the
+// new file at once instead of a saved copy that can be up to 10 minutes old.
+const crypto = require('crypto');
+for (const page of ['index.html', 'about.html', 'contact.html']) {
+  const file = path.join(root, page);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8').replace(/(<(?:script|link)[^>]*\s(?:src|href)=")([\w./-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?(")/g, (match, start, asset, end) => {
+    const assetPath = path.join(root, asset);
+    if (!fs.existsSync(assetPath)) return match;
+    const version = crypto.createHash('sha1').update(fs.readFileSync(assetPath)).digest('hex').slice(0, 8);
+    return `${start}${asset}?v=${version}${end}`;
+  });
+  fs.writeFileSync(file, html);
+}
