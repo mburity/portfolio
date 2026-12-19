@@ -124,8 +124,8 @@ const portfolioProjects = [
     ['west-axonometric', 1732, 980, 'Axonometric view from the west with the proposed new windows highlighted in amber'],
     ['studio-concept', 838, 682, 'AI-assisted concept rendering of a studio with exposed brick and timber beams'],
     ['two-bedroom-concept', 838, 682, 'AI-assisted concept rendering of a two-bedroom living area'],
-    ['typical-upper-floor-plan', 1598, 2411, 'Typical upper-floor plan with studios and corner two-bedroom homes'],
-    ['ground-floor-plan', 1598, 2411, 'Ground-floor plan with two retail spaces, a residential lobby, and services'],
+    ['typical-upper-floor-plan', 1712, 2696, 'Typical upper-floor plan with studios and corner two-bedroom homes'],
+    ['ground-floor-plan', 1712, 2696, 'Ground-floor plan with two retail spaces, a residential lobby, and services'],
     ['investment-snapshot', 1800, 1200, 'Investment snapshot with projected returns, development cost, unit mix, and rents'],
   ])),
   withGallery({
