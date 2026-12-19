@@ -183,6 +183,12 @@ nav a[aria-current='page']::after { position: absolute; right: 0; bottom: 0; lef
 .project-detail-summary dt { color: var(--muted); }
 .project-detail-summary dd { margin: 0; }
 .project-detail-copy p { margin: 0 0 0.65rem; line-height: 1.65; }
+.project-detail-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.75rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.project-detail-sections[hidden] { display: none; }
+.project-detail-sections h3 { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 700; font-variation-settings: var(--bold-grade); letter-spacing: -0.015em; line-height: 1.3; }
+.project-detail-sections :is(p, li) { margin: 0 0 0.65rem; line-height: 1.65; }
+.project-detail-sections ol { margin: 0; padding-inline-start: 1.3rem; }
+.project-detail-sections .project-detail-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.86rem; }
 .project-image-credit { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.82rem; }
 .project-detail-gallery {
   display: flex;

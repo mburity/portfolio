@@ -73,21 +73,15 @@ const portfolioProjects = [
   }, localGallery('marriott-executive-apartments', [
     ['tower-in-skyline', 1800, 1368, 'The tower rising above the Bangkok skyline'],
     ['tower-at-dusk', 1800, 1080, 'Upper levels of the tower at dusk'],
+    ['tower-axonometric', 1800, 1273, 'Axonometric view of the tower in its city block'],
+    ['unit-mix-sections', 1800, 1273, 'Sections showing the unit mix on each floor'],
     ['tower-street-view', 1349, 1800, 'Street-level view of the tower and its entrance'],
     ['sky-terrace', 1800, 1080, 'Sky terrace overlooking Bangkok'],
     ['apartment-terraces', 1800, 1368, 'Apartments and terraces along the tower façade'],
     ['wellness-garden-day', 1800, 1312, 'Underground wellness garden by day'],
     ['wellness-garden-night', 1800, 1312, 'Underground wellness garden at night'],
-    ['tower-axonometric', 1800, 1273, 'Axonometric view of the tower in its city block'],
-    ['unit-mix-sections', 1800, 1273, 'Sections showing the unit mix on each floor'],
     ['amenities-base-section', 1800, 909, 'Section through the lobby and amenities at the base of the tower'],
     ['amenities-top-section', 1800, 909, 'Section through the upper-level amenities and sky terrace'],
-    ['unit-1br', 1800, 1350, 'Plan of the one-bedroom unit'],
-    ['unit-2br', 1800, 1350, 'Plan of the two-bedroom unit'],
-    ['unit-3br', 1800, 1350, 'Plan of the three-bedroom unit'],
-    ['unit-3br-plus', 1800, 1350, 'Plan of the three-bedroom plus unit'],
-    ['unit-4br-lower', 1800, 1350, 'Lower-level plan of the four-bedroom unit'],
-    ['unit-4br-upper', 1800, 1350, 'Upper-level plan of the four-bedroom unit'],
   ])),
   {
     title: 'The Green Network',
@@ -163,14 +157,7 @@ const portfolioProjects = [
     ['floor-plans', 1273, 1800, 'Floor plans of the educational block and media library'],
     ['building-section', 1800, 674, 'Building section showing the suspended media library and steel structure'],
     ['structure-exploded', 1050, 1800, 'Exploded view of the steel structure'],
-    ['structure-detail-cables', 673, 718, 'Detail of the tensioned steel cables at the top of a column'],
-    ['structure-detail-beam', 623, 775, 'Detail of a steel beam connection'],
-    ['structure-detail-bracing', 967, 931, 'Detail of the steel column bracing'],
-    ['structure-detail-base', 1504, 1675, 'Detail of a steel column base'],
-    ['brazil-location', 1800, 1795, 'Location of the project in Brazil'],
-    ['regional-context', 1800, 1619, 'Regional context around Jardim Gramacho'],
     ['project-phases', 1800, 840, 'Project phases over time'],
-    ['site-diagram', 1800, 1503, 'Site analysis diagram'],
   ])),
   withGallery({
     title: 'Local Strengths: Mapping for Recognition and Action',
@@ -228,6 +215,52 @@ const portfolioProjects = [
     year: '2026',
     description: 'A comparison of two solar subsidies: Oregon’s Solar + Storage Rebate Program and California’s Multifamily Affordable Solar Housing (MASH) program. Oregon buys about seven times more solar capacity per public dollar, but mostly because it pays a smaller share of each system.',
     detail: 'Counting only the solar each subsidy is estimated to have caused, the two cost about the same: $243 per additional megawatt-hour in Oregon and $269 under MASH. The study recommends fitting subsidies to their target groups, paying for measured output, and reserving funds for renters and rural areas.',
+    sections: [
+      {
+        heading: 'Research question',
+        text: [
+          'How can we measure the success or failure of solar panel subsidy programs, and which metrics should guide the design of future programs? The federal 30% tax credit for home solar ended on December 31, 2025. States that still want rooftop solar will carry more of the cost themselves, and they need a better way to judge what their money is doing.',
+          'The study examines each program, and the population it serves, through three lenses: output efficiency, equity, and access creation.',
+        ],
+      },
+      {
+        heading: 'Two programs, two populations',
+        text: [
+          'Oregon paid homeowners a small rebate through the installer: 6,894 projects and $20.8 million in solar rebates, covering about 9% of a system’s cost. MASH funded affordable apartment buildings: 635 projects and $133.7 million, covering about 41%. Its savings reached 16,356 tenant households.',
+          'The owner who pays for the panels does not pay the tenants’ bills, so apartment owners have little reason to invest without help. Even with deeper support, 62% of MASH applications dropped out before installation.',
+        ],
+      },
+      {
+        heading: 'Counting only added energy, the costs converge',
+        text: [
+          'Oregon bought 3.33 watts per rebate dollar and MASH bought 0.48. Crediting each program only for the share of each system it paid for, the costs become $167 and $204 per megawatt-hour. Counting only the energy each subsidy caused, they become $243 and $269.',
+          'The gap inside Oregon is larger than the gap between the two states. The general-public tier costs $332 per added megawatt-hour, the most expensive group in either program, against $214 for low- and moderate-income homeowners and $111 for low-income service providers.',
+        ],
+      },
+      {
+        heading: 'Who was left out',
+        text: [
+          'Oregon beat its 25% low-income spending target, reaching 39.8%. Yet the nine lowest-income counties received 2.8% of projects while holding 5.6% of the state’s homes, and the nine highest-income counties received 63.1%.',
+          'Renters, about 37% of Oregon households, could not apply at all. A program built on homeownership also favors white households: 88% of survey respondents were white, compared with 70% of all Oregonians.',
+        ],
+      },
+      {
+        heading: 'What drove the installs',
+        text: [
+          'About 96 of every 100 general-public rebates went to people who would have installed solar anyway. When the rebate ran out of money, Oregon’s share of new home solar in Oregon and Washington rose instead of falling: from 58% to 63% in the first gap, and from 62% to 68% in the second.',
+          'When the 30% federal tax credit ended, installs fell sharply in both states. The federal credit, not the state rebate, appears to have done most of the work.',
+        ],
+      },
+      {
+        heading: 'Policy recommendations',
+        list: [
+          'Fill a finance gap in target groups. Match the subsidy to what lower-income homeowners, nonprofits, and affordable rental housing need to install, rather than paying a flat rate to everyone.',
+          'Safeguard an equitable distribution. Set aside funds for renters and for lower-income and rural counties, with hands-on help to finish projects.',
+          'Collect the data needed to judge programs while they run. Require production meters, tie part of each incentive to metered output, and publish costs, income tiers, and each application’s stage.',
+        ],
+      },
+    ],
+    sectionsNote: 'Limits: Oregon’s output is estimated, not metered, and the programs ran in different years with different costs. The share of installs each subsidy caused is an estimate, and the recipient survey was optional. The study puts no dollar value on carbon, grid, or equity benefits.',
     // One project with a globe marker in each state.
     places: [
       { location: 'Oregon, USA', latitude: 43.8, longitude: -120.55 },
@@ -237,7 +270,10 @@ const portfolioProjects = [
   }, localGallery('solar-subsidy', [
     ['key-findings', 1800, 1200, 'Key findings comparing Oregon’s solar rebate with California’s MASH program'],
     ['watts-per-dollar', 1800, 1200, 'Bar chart of solar capacity per incentive dollar: Oregon 3.33 watts, MASH 0.48 watts'],
+    ['three-ways-of-counting', 1800, 1200, 'Public dollars per megawatt-hour under three ways of counting: every subsidized MWh, the share of cost paid, and only the MWh each subsidy caused'],
     ['cost-per-added-mwh', 1800, 1200, 'Bar chart of public dollars per additional megawatt-hour of solar, by program and income group'],
+    ['who-the-rebate-reached', 1800, 1200, 'Oregon’s lowest-income counties hold 5.6% of homes but received 2.8% of projects; 88% of surveyed recipients were white, against 70% of Oregonians'],
+    ['installs-without-the-rebate', 1800, 1200, 'Homes adding solar each quarter in Oregon and Washington, 2017 to 2026, with the periods when Oregon’s rebate was open'],
     ['policy-lessons', 1800, 1200, 'Three lessons for designing a better solar subsidy'],
   ])),
   withGallery({
@@ -274,7 +310,6 @@ const portfolioProjects = [
     imageCredit: 'Architecture Is Free Foundation',
   }, localGallery('architecture-is-free', [
     ['foundation-promo', 1800, 1800, 'Architecture Is Free Foundation logo surrounded by portraits of its instructors'],
-    ['instructor-profile', 1080, 1080, 'Instructor profile card for Matheus Burity at the Architecture Is Free Foundation'],
     ['brazil-faculty-presentation', 750, 750, 'Poster for the Brazil faculty presentation, 27 September 2021'],
     ['research-presentation', 750, 750, 'Poster for the Territorial Facilities research presentation, with a map of the Amazon'],
     ['archinect-article', 750, 750, 'Archinect News article about the Architecture Is Free advocacy group'],

@@ -16,6 +16,7 @@
   const detailSource = document.getElementById('project-detail-source');
   const detailSourceLabel = document.getElementById('project-detail-source-label');
   const detailGallery = document.getElementById('project-detail-gallery');
+  const detailSections = document.getElementById('project-detail-sections');
   const detailImageCredit = document.getElementById('project-detail-image-credit');
   const imageViewer = document.getElementById('project-image-viewer');
   const imageFrame = document.getElementById('project-image-frame');
@@ -178,6 +179,38 @@
     return thumbnail;
   }
 
+  // Longer write-up shown under the images, for projects that have one.
+  function renderSections(project) {
+    const sections = project.sections || [];
+    detailSections.hidden = !sections.length;
+    detailSections.replaceChildren(...sections.map(({ heading, text = [], list }) => {
+      const section = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = heading;
+      section.append(title);
+      for (const paragraphText of text) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = paragraphText;
+        section.append(paragraph);
+      }
+      if (list) {
+        const items = document.createElement('ol');
+        for (const itemText of list) {
+          const item = document.createElement('li');
+          item.textContent = itemText;
+          items.append(item);
+        }
+        section.append(items);
+      }
+      return section;
+    }));
+    if (!project.sectionsNote) return;
+    const note = document.createElement('p');
+    note.className = 'project-detail-note';
+    note.textContent = project.sectionsNote;
+    detailSections.append(note);
+  }
+
   function openProject(project, trigger, fromLink = false) {
     hidePreview();
     if (trigger === detailTrigger) {
@@ -194,7 +227,8 @@
       ['Type', projectKind(project)],
       ['Year', project.year],
       ['Location', project.location],
-      ['Coordinates', coordinateLabel(project)],
+      // The grid leaves coordinates out; the list still shows them.
+      ['Coordinates', activeView === 'grid' ? '' : coordinateLabel(project)],
       ['Team', project.team],
     ]) {
       if (!value) continue;
@@ -211,6 +245,7 @@
       paragraph.textContent = text;
       return paragraph;
     }));
+    renderSections(project);
     detailSource.hidden = !project.sourceUrl;
     detailSourceLabel.textContent = project.sourceLabel || 'View on Behance';
     if (project.sourceUrl) detailSource.href = project.sourceUrl;
