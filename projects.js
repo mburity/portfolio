@@ -268,6 +268,7 @@ const portfolioProjects = [
     ],
     showCoordinates: false,
   }, localGallery('solar-subsidy', [
+    ['cover-100-homes', 1800, 1200, 'Paper-cut illustration of 100 solar homes under one sun, four of them lit: about 4 in 100 of Oregon’s general-public rebates caused a new installation'],
     ['key-findings', 1800, 1200, 'Key findings comparing Oregon’s solar rebate with California’s MASH program'],
     ['watts-per-dollar', 1800, 1200, 'Bar chart of solar capacity per incentive dollar: Oregon 3.33 watts, MASH 0.48 watts'],
     ['three-ways-of-counting', 1800, 1200, 'Public dollars per megawatt-hour under three ways of counting: every subsidized MWh, the share of cost paid, and only the MWh each subsidy caused'],
